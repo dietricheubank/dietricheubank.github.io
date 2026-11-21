@@ -65,17 +65,17 @@ test("invalid inputs do not produce a rollout or readiness approval", () => {
   change("rate", "");
   assert.equal(nodes.status.textContent, "Check inputs");
 });
-test("low-capacity scenarios show every wave rather than truncating at 300", () => {
+test("low-capacity scenarios retain full totals while bounding rendered table size", () => {
   const { nodes, change } = boot();
   change("devices", 402);
   change("pilot", 100);
   change("rate", 1);
   change("teams", 1);
   assert.equal(nodes.weeks.textContent, 302);
-  assert.equal(nodes.waves.children.length, 302);
+  assert.equal(nodes.waves.children.length, 101);
   const last = nodes.waves.children.at(-1).children;
-  assert.equal(last[0].textContent, "Wave 302");
-  assert.equal(last[1].textContent, "1");
+  assert.match(last[0].textContent, /202 additional wave\(s\)/);
+  assert.match(last[0].textContent, /302 weeks/);
 });
 test("reset restores the fictional baseline and conservative gates", () => {
   const { nodes, change, checkAll } = boot();
