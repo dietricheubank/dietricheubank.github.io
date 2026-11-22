@@ -29,7 +29,7 @@ function boot() {
   };
   const source = fs.readFileSync(path.join(__dirname, "../lab/clinical-endpoints.js"), "utf8");
   vm.runInNewContext(source, { document, window: { print() {} } }, { filename: "clinical-endpoints.js" });
-  function change(id, value) { nodes[id].value = value; nodes[id].listeners.change(); }
+  function change(id, value, event = "change") { nodes[id].value = value; nodes[id].listeners[event](); }
   function checkAll() {
     for (const label of nodes.gates.children) {
       const check = label.children[0];
@@ -122,4 +122,16 @@ test("unknown configuration mixes fail closed instead of silently using balanced
   change("mix", "assigned");
   assert.equal(nodes.status.textContent, "Pilot gate met");
   assert.equal(nodes.shared.textContent, "300");
+});
+
+test("editing a numeric field updates the estimate without waiting for blur", () => {
+  const { nodes, change } = boot();
+  assert.equal(nodes.weeks.textContent, 16);
+  change("rate", 30, "input");
+  assert.equal(nodes.weeks.textContent, 13);
+  change("rate", 0, "input");
+  assert.equal(nodes.status.textContent, "Check inputs");
+  assert.equal(nodes.waves.children.length, 0);
+  change("rate", 24, "input");
+  assert.equal(nodes.weeks.textContent, 16);
 });
