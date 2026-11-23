@@ -135,3 +135,30 @@ test("editing a numeric field updates the estimate without waiting for blur", ()
   change("rate", 24, "input");
   assert.equal(nodes.weeks.textContent, 16);
 });
+
+test("render limit boundary preserves the final partial wave and exact omitted count", () => {
+  const { nodes, change } = boot();
+  change("devices", 161);
+  change("pilot", 60);
+  change("rate", 1);
+  change("teams", 1);
+  assert.equal(nodes.weeks.textContent, 101);
+  assert.equal(nodes.waves.children.length, 101);
+  assert.equal(nodes.waves.children[99].children[0].textContent, "Wave 100");
+  assert.equal(nodes.waves.children[99].children[1].textContent, "1");
+  assert.match(nodes.waves.children[100].children[0].textContent, /1 additional wave\(s\)/);
+  change("devices", 160);
+  assert.equal(nodes.weeks.textContent, 100);
+  assert.equal(nodes.waves.children.length, 100);
+  assert.equal(nodes.waves.children[99].children[0].textContent, "Wave 100");
+});
+
+test("the last visible wave uses remaining capacity rather than full weekly capacity", () => {
+  const { nodes, change } = boot();
+  change("devices", 161);
+  change("pilot", 60);
+  change("rate", 2);
+  change("teams", 1);
+  assert.equal(nodes.weeks.textContent, 51);
+  assert.equal(nodes.waves.children.at(-1).children[1].textContent, "1");
+});
