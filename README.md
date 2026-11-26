@@ -25,7 +25,7 @@ A static, accessible-minded portfolio bringing together technology leadership, d
 - `tools/priority-scoring/` — classic scorer, v2, Python reference and tests
 - `leadership/templates/` — reusable governance worksheets
 - `insights/` — public technical and leadership writing
-- `tests/` — local link/asset validation
+- `tests/` — local link/asset validation and JavaScript simulator regression tests
 - `.github/workflows/` — GitHub Actions checks
 - `robots.txt` and `sitemap.xml` — basic discoverability
 
@@ -47,7 +47,15 @@ cd tools/priority-scoring
 python -m unittest -v test_scoring.py
 ```
 
-GitHub Actions runs these validation checks for relevant changes.
+The JavaScript simulator regression tests use Node.js's built-in test runner (Node.js 20 or newer recommended). From the repository root, run:
+
+```bash
+node --test tests/*.test.cjs
+```
+
+These tests exercise simulator logic using lightweight DOM test doubles; they do not replace browser or accessibility testing.
+
+GitHub Actions runs validation checks for relevant changes.
 
 ## Accuracy and confidentiality
 
