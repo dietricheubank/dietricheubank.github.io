@@ -1,0 +1,50 @@
+"use strict";
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+function boot() {
+  const html = fs.readFileSync(path.join(__dirname, "../tools/priority-scoring/v2.html"), "utf8");
+  const script = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(script);
+  const nodes = new Map();
+  const document = {
+    getElementById(id) {
+      if (!nodes.has(id)) nodes.set(id, { value: id === "capacity" ? "18" : "", addEventListener() {} });
+      return nodes.get(id);
+    },
+    querySelectorAll() { return []; }
+  };
+  const ctx = vm.createContext({ document });
+  vm.runInContext(script[1], ctx);
+  return { run: code => vm.runInContext(code, ctx), nodes };
+}
+
+test("cycles invalidate the model and disable export", () => {
+  const { run, nodes } = boot();
+  assert.equal(run("check()"), "");
+  run('items[0].deps = "A2"; items[1].deps = "A1"; render()');
+  assert.match(run("check()"), /cycle/);
+  assert.equal(nodes.get("export").disabled, true);
+  run('items[1].deps = ""; render()');
+  assert.equal(run("check()"), "");
+  assert.equal(nodes.get("export").disabled, false);
+});
+
+test("surrounding ID whitespace cannot silently break dependency matching", () => {
+  const { run } = boot();
+  run('items[2].id = " A3 "');
+  assert.match(run("check()"), /IDs without surrounding spaces/);
+});
+
+test("valid dependency chains respect capacity and select prerequisites", () => {
+  const { run } = boot();
+  run('items = items.filter(p => ["A3", "A4"].includes(p.id)); $("capacity").value = "5"');
+  assert.equal(run("check()"), "");
+  assert.equal(run('shortlist().selected.has("A4")'), false);
+  run('$("capacity").value = "9"');
+  assert.equal(run("shortlist().selected.size"), 2);
+  assert.equal(run("shortlist().used"), 9);
+});
