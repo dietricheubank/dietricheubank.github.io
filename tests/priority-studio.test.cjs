@@ -48,3 +48,14 @@ test("valid dependency chains respect capacity and select prerequisites", () => 
   assert.equal(run("shortlist().selected.size"), 2);
   assert.equal(run("shortlist().used"), 9);
 });
+
+test("CSV cells neutralize spreadsheet formulas and preserve ordinary quoting", () => {
+  const { run } = boot();
+  assert.equal(run("csvCell(\"=1+1\")"), "\"'=1+1\"");
+  assert.equal(run("csvCell(\"  +1\")"), "\"'  +1\"");
+  assert.equal(run("csvCell(\"-1\")"), "\"'-1\"");
+  assert.equal(run("csvCell(\"@SUM(A1)\")"), "\"'@SUM(A1)\"");
+  assert.equal(run("csvCell(\"\\ttext\")"), "\"'\ttext\"");
+  assert.equal(run("csvCell(\"A,\\\"B\\\"\")"), "\"A,\"\"B\"\"\"");
+  assert.equal(run("csvCell(3)"), "\"3\"");
+});
