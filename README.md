@@ -10,6 +10,7 @@ A static, accessible-minded portfolio bringing together technology leadership, d
 |---|---|---|
 | Home | [Portfolio](https://dietricheubank.github.io/) | Featured work and clear professional positioning |
 | Engineering | [Forge case study](https://dietricheubank.github.io/case-studies/forge.html) | Public, generalized architecture and reliability lessons |
+| Leadership | [Leadership case studies](https://dietricheubank.github.io/case-studies/) | Clinical PC modernization, Teams Calling and managed Linux endpoints, written at a leadership level |
 | Portfolio decisions | [Project Priority Studio 2.0](https://dietricheubank.github.io/tools/priority-scoring/v2.html) | Weighted scores, benefit-effort chart, dependency-aware capacity shortlist, CSV and printable report |
 | AI operations | [Human approval demo](https://dietricheubank.github.io/demos/ai-ops/) | Synthetic incident workflow with approval gate and simulated audit |
 | Leadership | [IT Leadership Playbook](https://dietricheubank.github.io/leadership/) | Five editable public Markdown templates |
@@ -20,7 +21,7 @@ A static, accessible-minded portfolio bringing together technology leadership, d
 
 - `index.html` — homepage
 - `assets/` — architecture, demo and scorecard visuals, shared CSS
-- `case-studies/` — public engineering writeups
+- `case-studies/` — public leadership and engineering case studies
 - `demos/ai-ops/` — interactive fictional workflow
 - `tools/priority-scoring/` — classic scorer, v2, Python reference and tests
 - `leadership/templates/` — reusable governance worksheets
