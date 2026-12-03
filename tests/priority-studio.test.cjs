@@ -59,3 +59,25 @@ test("CSV cells neutralize spreadsheet formulas and preserve ordinary quoting", 
   assert.equal(run("csvCell(\"A,\\\"B\\\"\")"), "\"A,\"\"B\"\"\"");
   assert.equal(run("csvCell(3)"), "\"3\"");
 });
+
+test("editable controls retain distinct accessible names after sorting and rerendering", () => {
+  const { run, nodes } = boot();
+  const verify = () => {
+    const markup = nodes.get("weights").innerHTML + nodes.get("rows").innerHTML;
+    const controls = [...markup.matchAll(/<(?:input|button)\b[^>]*>/g)];
+    assert.ok(controls.length > 0);
+    const names = controls.map(([tag]) => {
+      const label = tag.match(/aria-label="([^"]+)"/);
+      assert.ok(label, "Missing accessible name: " + tag);
+      return label[1];
+    });
+    assert.equal(new Set(names).size, names.length);
+    assert.ok(names.includes("Criterion 1 weight percent"));
+    assert.ok(names.includes("Initiative 1 criterion 1 score"));
+    assert.ok(names.includes("Remove initiative 1"));
+    assert.equal(names.length, run("criteria.length * 2 + items.reduce((n, p) => n + p.rating.length + 6, 0)"));
+  };
+  verify();
+  run("items.reverse(); render()");
+  verify();
+});
