@@ -48,6 +48,28 @@ class SiteTests(unittest.TestCase):
                         self.assertIn(unquote(parsed.fragment), destination.anchors,
                                       f"Missing link target: {url} from {page}")
 
+    def test_leadership_templates_are_linked_and_nonempty(self):
+        directory = ROOT / "leadership" / "templates"
+        expected = {
+            "pmo-deliverables.md", "service-scorecard.md",
+            "architecture-decision.md", "90-day-roadmap.md", "raci.md",
+        }
+        scanner = Links()
+        scanner.feed((directory.parent / "index.html").read_text(encoding="utf-8"))
+        linked = {
+            unquote(urlsplit(url).path).removeprefix("/leadership/templates/")
+            for url in scanner.urls
+            if not urlsplit(url).scheme and not urlsplit(url).netloc
+            and urlsplit(url).path.startswith("/leadership/templates/")
+        }
+        self.assertTrue(expected <= linked, f"Missing template links: {expected - linked}")
+        self.assertEqual(linked, {p.name for p in directory.glob("*.md")})
+        for name in sorted(linked):
+            with self.subTest(template=name):
+                content = (directory / name).read_text(encoding="utf-8").strip()
+                self.assertTrue(content.startswith("# "), "Missing template title")
+                self.assertGreater(len(content.splitlines()), 2, "Template is empty or incomplete")
+
     def test_sitemap_xml(self):
         import xml.etree.ElementTree as ET
         tree = ET.parse(ROOT / "sitemap.xml")
