@@ -15,6 +15,12 @@ A static, accessible-minded portfolio bringing together technology leadership, d
 | AI operations | [Human approval demo](https://dietricheubank.github.io/demos/ai-ops/) | Synthetic incident workflow with approval gate and simulated audit |
 | Leadership | [IT Leadership Playbook](https://dietricheubank.github.io/leadership/) | Five editable public Markdown templates |
 | Writing | [Insights](https://dietricheubank.github.io/insights/) | Three short engineering and leadership articles |
+| Simulation | [Clinical rollout readiness simulator](https://dietricheubank.github.io/lab/clinical-endpoints/) | Interactive or educational resource |
+| Simulation | [Clinical modernization executive dashboard](https://dietricheubank.github.io/lab/clinical-dashboard/) | Interactive or educational resource |
+| Simulation | [Unified communications migration simulator](https://dietricheubank.github.io/lab/uc-migration/) | Interactive or educational resource |
+| Service management | [Interactive technology scorecard](https://dietricheubank.github.io/demos/technology-scorecard/) | Interactive or educational resource |
+| Portfolio decisions | [Interactive IT investment optimizer](https://dietricheubank.github.io/demos/investment-optimizer/) | Interactive or educational resource |
+| Education | [PMO First Principles course](https://dietricheubank.github.io/pmo-first-principles/) | Interactive or educational resource |
 | Biography | [About](https://dietricheubank.github.io/about/) | Professional background and principles |
 
 ## Repository map
@@ -22,7 +28,9 @@ A static, accessible-minded portfolio bringing together technology leadership, d
 - `index.html` — homepage
 - `assets/` — architecture, demo and scorecard visuals, shared CSS
 - `case-studies/` — public leadership and engineering case studies
-- `demos/ai-ops/` — interactive fictional workflow
+- `demos/` — fictional AI workflow, technology scorecard and investment optimizer
+- `lab/` — clinical rollout, executive dashboard and communications migration simulations
+- `pmo-first-principles/` — project leadership course
 - `tools/priority-scoring/` — classic scorer, v2, Python reference and tests
 - `leadership/templates/` — reusable governance worksheets
 - `insights/` — public technical and leadership writing
