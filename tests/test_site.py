@@ -70,6 +70,19 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue(content.startswith("# "), "Missing template title")
                 self.assertGreater(len(content.splitlines()), 2, "Template is empty or incomplete")
 
+    def test_readme_portfolio_links_resolve(self):
+        import re
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        urls = re.findall(r"\]\((https://dietricheubank\.github\.io/[^)\s]*)\)", readme)
+        self.assertTrue(urls, "README has no portfolio links")
+        for url in urls:
+            parsed = urlsplit(url)
+            target = ROOT / unquote(parsed.path).lstrip("/")
+            if parsed.path.endswith("/") or target.is_dir():
+                target = target / "index.html"
+            with self.subTest(url=url):
+                self.assertTrue(target.is_file(), f"Broken README portfolio link: {url}")
+
     def test_sitemap_xml(self):
         import xml.etree.ElementTree as ET
         tree = ET.parse(ROOT / "sitemap.xml")
