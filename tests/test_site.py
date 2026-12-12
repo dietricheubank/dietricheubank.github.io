@@ -42,7 +42,7 @@ class SiteTests(unittest.TestCase):
                     target = target / "index.html"
                 with self.subTest(page=page.relative_to(ROOT), link=url):
                     self.assertTrue(target.is_file(), f"Broken site link: {url} from {page}")
-                    if parsed.fragment and target.suffix == ".html":
+                    if parsed.fragment and target.is_file() and target.suffix == ".html":
                         destination = Links()
                         destination.feed(target.read_text(encoding="utf-8"))
                         self.assertIn(unquote(parsed.fragment), destination.anchors,
