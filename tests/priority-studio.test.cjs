@@ -81,3 +81,32 @@ test("editable controls retain distinct accessible names after sorting and reren
   run("items.reverse(); render()");
   verify();
 });
+
+test("invalid weights, duplicate IDs and missing dependencies block export", () => {
+  const { run, nodes } = boot();
+  run('criteria[0].weight = 29; render()');
+  assert.match(run("check()"), /Weights must total 100%/);
+  assert.equal(nodes.get("export").disabled, true);
+  run('criteria[0].weight = 30; items[1].id = "A1"; render()');
+  assert.match(run("check()"), /IDs must be unique/);
+  assert.equal(nodes.get("export").disabled, true);
+  run('items[1].id = "A2"; items[1].deps = "missing"; render()');
+  assert.match(run("check()"), /dependency must reference/);
+  assert.equal(nodes.get("export").disabled, true);
+  run('items[1].deps = ""; render()');
+  assert.equal(run("check()"), "");
+  assert.equal(nodes.get("export").disabled, false);
+});
+
+test("zero capacity selects nothing and negative or fractional capacity is invalid", () => {
+  const { run, nodes } = boot();
+  run('$("capacity").value = "0"; render()');
+  assert.equal(run("check()"), "");
+  assert.equal(run("shortlist().selected.size"), 0);
+  assert.equal(run("shortlist().used"), 0);
+  for (const capacity of ["-1", "1.5"]) {
+    run('$("capacity").value = ' + JSON.stringify(capacity) + '; render()');
+    assert.match(run("check()"), /Capacity must be a nonnegative integer/);
+    assert.equal(nodes.get("export").disabled, true);
+  }
+});
