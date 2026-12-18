@@ -52,8 +52,7 @@ Open `http://localhost:8000/`.
 
 ```bash
 python -m unittest discover -s tests -v
-cd tools/priority-scoring
-python -m unittest -v test_scoring.py
+(cd tools/priority-scoring && python -m unittest -v test_scoring.py)
 ```
 
 The JavaScript simulator regression tests use Node.js's built-in test runner (Node.js 20 or newer recommended). From the repository root, run:
