@@ -82,6 +82,11 @@ class SiteTests(unittest.TestCase):
                 target = target / "index.html"
             with self.subTest(url=url):
                 self.assertTrue(target.is_file(), f"Broken README portfolio link: {url}")
+                if parsed.fragment and target.is_file() and target.suffix == ".html":
+                    destination = Links()
+                    destination.feed(target.read_text(encoding="utf-8"))
+                    self.assertIn(unquote(parsed.fragment), destination.anchors,
+                                  f"Missing README link target: {url}")
 
     def test_sitemap_xml(self):
         import xml.etree.ElementTree as ET
