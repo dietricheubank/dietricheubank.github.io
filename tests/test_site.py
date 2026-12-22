@@ -88,6 +88,14 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(unquote(parsed.fragment), destination.anchors,
                                   f"Missing README link target: {url}")
 
+    def test_link_parser_handles_encoded_and_legacy_anchors(self):
+        scanner = Links()
+        scanner.feed('<a name="legacy"></a><section id="two words"></section>'
+                     '<a href="#two%20words">Jump</a><img src="diagram.svg">')
+        self.assertEqual(scanner.anchors, {"legacy", "two words"})
+        self.assertEqual(scanner.urls, ["#two%20words", "diagram.svg"])
+        self.assertIn(unquote(urlsplit(scanner.urls[0]).fragment), scanner.anchors)
+
     def test_sitemap_xml(self):
         import xml.etree.ElementTree as ET
         tree = ET.parse(ROOT / "sitemap.xml")
